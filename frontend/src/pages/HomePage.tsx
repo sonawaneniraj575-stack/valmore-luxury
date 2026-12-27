@@ -253,19 +253,14 @@ export default function HomePage() {
             </EditorialReveal>
 
             <div className="lg:col-span-9">
-              <MaskedText
-                as="h2"
-                className="font-serif font-light text-[clamp(2.2rem,4.4vw,3.9rem)] leading-[1.15] tracking-[-0.02em] text-[#1B1917] mb-12 max-w-4xl"
-                lines={[
-                  <span key="m1">Between the quiet rhythm of a mechanical</span>,
-                  <span key="m2">
-                    balance wheel and the lingering warmth of <em className="italic text-[#5C554C]">aged</em>
-                  </span>,
-                  <span key="m3">
-                    <em className="italic text-[#5C554C]">botanicals</em>, beauty requires no announcement.
-                  </span>,
-                ]}
-              />
+              <EditorialReveal>
+                <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.6rem)] leading-[1.22] tracking-[-0.015em] text-[#1B1917] mb-14 max-w-4xl">
+                  Between the quiet rhythm of a mechanical balance wheel and the
+                  lingering warmth of{' '}
+                  <em className="italic text-[#5C554C]">aged botanicals</em>,
+                  beauty requires no announcement.
+                </h2>
+              </EditorialReveal>
 
               <HairlineDivider className="mb-12" />
 
