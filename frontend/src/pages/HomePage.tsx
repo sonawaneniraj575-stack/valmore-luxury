@@ -25,7 +25,7 @@ const CRAFT_CHAPTERS = [
     body: 'Every bridge, wheel, and chamfered edge inside a VALMORÉ calibre is finished by hand beneath a master watchmaker’s loupe. Up to four hundred hours precede the moment a movement is cased in 18-karat rose gold.',
     meta: 'Calibre V-1890 · Manual Wind · 72h Reserve',
     image: '/images/craft-horology.jpg',
-    fallback: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1200&q=85',
+    fallback: '/images/watch-editorial.jpg',
   },
   {
     id: '02',
@@ -35,7 +35,7 @@ const CRAFT_CHAPTERS = [
     body: 'In our quiet atelier near Place Vendôme, wild-harvested oud resin, Calabrian bergamot, and Florentine iris rest for months in darkened glass. Each extrait is filtered slowly to preserve the quiet warmth of raw nature.',
     meta: 'Extrait de Parfum · 30% Concentration · 180-Day Aging',
     image: '/images/craft-perfumery.jpg',
-    fallback: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&q=85',
+    fallback: '/images/perfume-editorial.jpg',
   },
   {
     id: '03',

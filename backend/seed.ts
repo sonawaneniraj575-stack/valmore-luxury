@@ -41,7 +41,10 @@ async function seedDatabase() {
         originalPrice: 18999,
         currency: 'USD',
         sku: 'VLM-CHR-001',
-        images: [{ url: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800', alt: 'Heritage Swiss Chronograph', isPrimary: true }],
+        images: [
+          { url: '/images/watch-editorial.jpg', alt: 'Heritage Swiss Chronograph', isPrimary: true },
+          { url: '/images/craft-horology.jpg', alt: 'Heritage timepiece archive detail', isPrimary: false }
+        ],
         specifications: [
           { key: 'Movement', value: 'Swiss Manual Wind' },
           { key: 'Case Material', value: '18k Rose Gold' },
@@ -68,7 +71,10 @@ async function seedDatabase() {
         price: 8999,
         currency: 'USD',
         sku: 'VLM-DRS-002',
-        images: [{ url: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=800', alt: 'Classic Dress Watch', isPrimary: true }],
+        images: [
+          { url: '/images/craft-horology.jpg', alt: 'Classic Dress Watch', isPrimary: true },
+          { url: '/images/watch-editorial.jpg', alt: 'Classic Dress Watch on travertine', isPrimary: false }
+        ],
         specifications: [
           { key: 'Movement', value: 'Swiss Quartz' },
           { key: 'Case Material', value: 'Stainless Steel' },
@@ -93,7 +99,10 @@ async function seedDatabase() {
         price: 299,
         currency: 'USD',
         sku: 'VLM-PRF-001',
-        images: [{ url: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=800', alt: 'Midnight Essence', isPrimary: true }],
+        images: [
+          { url: '/images/craft-perfumery.jpg', alt: 'Midnight Essence', isPrimary: true },
+          { url: '/images/perfume-editorial.jpg', alt: 'Midnight Essence crystal flacon', isPrimary: false }
+        ],
         specifications: [
           { key: 'Concentration', value: 'Eau de Parfum' },
           { key: 'Volume', value: '100ml' },
@@ -120,7 +129,10 @@ async function seedDatabase() {
         originalPrice: 1199,
         currency: 'USD',
         sku: 'VLM-OUD-001',
-        images: [{ url: 'https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=800', alt: 'Royal Oud Collection', isPrimary: true }],
+        images: [
+          { url: '/images/perfume-editorial.jpg', alt: 'Royal Oud Collection', isPrimary: true },
+          { url: '/images/craft-perfumery.jpg', alt: 'Royal Oud apothecary vessel', isPrimary: false }
+        ],
         specifications: [
           { key: 'Concentration', value: 'Parfum' },
           { key: 'Volume', value: '50ml' },

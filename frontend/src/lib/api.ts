@@ -7,9 +7,9 @@ import {
   clearDemoCart,
 } from './demoData';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '';
-const HAS_REMOTE_API = Boolean(API_BASE_URL);
-const FORCE_DEMO = import.meta.env.VITE_DEMO_MODE === 'true' || !HAS_REMOTE_API;
+// Use same-origin /api by default so Vercel Services routing and Vite dev proxy both work without hardcoded ports
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const FORCE_DEMO = import.meta.env.VITE_DEMO_MODE === 'true';
 
 export interface ApiResponse<T = any> {
   success: boolean;
