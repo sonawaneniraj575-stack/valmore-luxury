@@ -421,30 +421,22 @@ export default function HomePage() {
             {/* Pinned Visual Frame */}
             <div className="lg:col-span-6 lg:sticky lg:top-28">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#1E1B18] border border-[#FAF8F5]/12">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="sync">
                   <motion.img
                     key={CRAFT_CHAPTERS[activeChapter].id}
                     src={CRAFT_CHAPTERS[activeChapter].image}
                     onError={(e) => {
                       const img = e.currentTarget;
-                      if (img.src !== CRAFT_CHAPTERS[activeChapter].fallback) {
+                      if (img.src !== window.location.origin + CRAFT_CHAPTERS[activeChapter].fallback) {
                         img.src = CRAFT_CHAPTERS[activeChapter].fallback;
                       }
                     }}
                     alt={`${CRAFT_CHAPTERS[activeChapter].title} ${CRAFT_CHAPTERS[activeChapter].titleItalic}`}
-                    className="w-full h-full object-cover"
-                    initial={
-                      prefersReduced
-                        ? { opacity: 0 }
-                        : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)', scale: 1.07 }
-                    }
-                    animate={
-                      prefersReduced
-                        ? { opacity: 1 }
-                        : { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }
-                    }
+                    className="absolute inset-0 w-full h-full object-cover"
+                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                    transition={{ duration: 0.75, ease: LUXURY_EASE }}
                   />
                 </AnimatePresence>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/75 via-transparent to-transparent pointer-events-none" />

@@ -10,7 +10,6 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onClick, className }: ProductCardProps) {
-  const [isImageLoaded, setIsImageLoaded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const { addToCart } = useCart();
 
@@ -22,6 +21,9 @@ export default function ProductCard({ product, onClick, className }: ProductCard
     product.inventory.trackInventory &&
     product.inventory.quantity <= product.inventory.lowStockThreshold &&
     product.inventory.quantity > 0;
+
+  const fallbackImg =
+    product.category === 'perfume' ? '/images/perfume-editorial.jpg' : '/images/watch-editorial.jpg';
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -52,12 +54,15 @@ export default function ProductCard({ product, onClick, className }: ProductCard
       {/* Sharp Museum Frame */}
       <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE3D5] border border-[#1B1917]/8">
         <img
-          src={primaryImage?.url || '/images/watch-editorial.jpg'}
+          src={primaryImage?.url || fallbackImg}
           alt={primaryImage?.alt || product.name}
-          onLoad={() => setIsImageLoaded(true)}
+          onError={(e) => {
+            if (e.currentTarget.src !== window.location.origin + fallbackImg) {
+              e.currentTarget.src = fallbackImg;
+            }
+          }}
           className={cn(
-            'absolute inset-0 w-full h-full object-cover transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform',
-            isImageLoaded ? 'opacity-100' : 'opacity-0',
+            'absolute inset-0 w-full h-full object-cover transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform opacity-100',
             isHovered && secondaryImage
               ? 'opacity-0 scale-105'
               : isHovered
@@ -70,6 +75,9 @@ export default function ProductCard({ product, onClick, className }: ProductCard
           <img
             src={secondaryImage.url}
             alt={secondaryImage.alt}
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
             className={cn(
               'absolute inset-0 w-full h-full object-cover transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform',
               isHovered ? 'opacity-100 scale-[1.04]' : 'opacity-0 scale-100'

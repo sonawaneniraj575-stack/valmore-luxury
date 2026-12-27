@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useScroll,
@@ -6,6 +6,7 @@ import {
   useReducedMotion,
   useMotionValue,
   useSpring,
+  useInView,
 } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -14,6 +15,7 @@ export const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 
 /* -------------------------------------------------------------------------- */
 /* CurtainImage — Vertical clip-path wipe + slow scale settle (1.08 → 1.0)    */
+/* Uses absolute inset-0 + reliable useInView (amount: 'some') + safety reveal*/
 /* -------------------------------------------------------------------------- */
 interface CurtainImageProps {
   src: string;
@@ -44,13 +46,33 @@ export function CurtainImage({
 }: CurtainImageProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReduced = useReducedMotion();
+  const isInView = useInView(ref, { once: true, amount: 'some' });
+  const [forceShown, setForceShown] = useState(priority);
+
+  // Failsafe so no image can ever remain clipped off-screen in any browser/scroll engine
+  useEffect(() => {
+    if (isInView || priority) {
+      setForceShown(true);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.4 && rect.bottom > -100) {
+        setForceShown(true);
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [isInView, priority]);
+
+  const revealed = prefersReduced || priority || isInView || forceShown;
 
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
 
   return (
     <div
@@ -65,21 +87,20 @@ export function CurtainImage({
       )}
     >
       <motion.div
-        className="w-full h-full"
+        className="absolute inset-0 w-full h-full"
         initial={
           prefersReduced
             ? { opacity: 1 }
             : { clipPath: 'inset(100% 0% 0% 0%)' }
         }
-        whileInView={
-          prefersReduced
-            ? { opacity: 1 }
-            : { clipPath: 'inset(0% 0% 0% 0%)' }
+        animate={
+          revealed
+            ? { clipPath: 'inset(0% 0% 0% 0%)' }
+            : { clipPath: 'inset(100% 0% 0% 0%)' }
         }
-        viewport={{ once: true, amount: 0.16 }}
         transition={{
-          duration: 1.2,
-          delay,
+          duration: 1.1,
+          delay: priority ? 0 : delay,
           ease: LUXURY_EASE,
         }}
       >
@@ -88,16 +109,15 @@ export function CurtainImage({
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           style={parallax && !prefersReduced ? { y: parallaxY } : undefined}
-          initial={prefersReduced ? { scale: 1 } : { scale: 1.09 }}
-          whileInView={{ scale: parallax ? 1.12 : 1 }}
-          viewport={{ once: true, amount: 0.16 }}
+          initial={prefersReduced ? { scale: 1 } : { scale: 1.08 }}
+          animate={{ scale: parallax ? 1.1 : 1 }}
           transition={{
-            duration: 1.45,
-            delay,
+            duration: 1.35,
+            delay: priority ? 0 : delay,
             ease: LUXURY_EASE,
           }}
           className={cn(
-            'w-full h-full object-cover will-change-transform',
+            'absolute inset-0 w-full h-full object-cover will-change-transform',
             imgClassName
           )}
         />
@@ -156,7 +176,7 @@ export function MaskedText({
                   : { y: '0%', opacity: 1 }
                 : undefined
             }
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{
               duration: 1.0,
               delay: delay + i * stagger,
@@ -209,7 +229,7 @@ export function EditorialReveal({
             : { opacity: 1, y: 0 }
           : undefined
       }
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{
         duration: 0.9,
         delay,
@@ -242,7 +262,7 @@ export function HairlineDivider({ className, delay = 0, dark = false }: Hairline
       )}
       initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 1.15, delay, ease: LUXURY_EASE }}
     />
   );
